@@ -50,6 +50,8 @@ public class LoghubAppender extends AppenderSkeleton {
 
   private DateTimeFormatter formatter;
 
+  private String processor;
+
   @Override
   public void activateOptions() {
     super.activateOptions();
@@ -321,5 +323,14 @@ public class LoghubAppender extends AppenderSkeleton {
 
   public void setTimeZone(String timeZone) {
     this.timeZone = timeZone;
+  }
+
+  public String getProcessor() {
+    return processor;
+  }
+
+  public void setProcessor(String processor) {
+    this.processor = processor;
+    producerConfig.setProcessor(processor);
   }
 }
